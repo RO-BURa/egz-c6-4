@@ -1,0 +1,5 @@
+stabilizer order (linear): 2880
+min |Lambda| by size: [0, 0, 0, 1, 1, 1, 2, 4, 8, 15]
+L=88 remainder orbit 1: configs (raw) 4845, orbits so far 9
+L=88: remainder orbits 1, configuration orbits 9
+solved configuration orbits: 9; independent orbits not covered: 0

@@ -1,0 +1,9 @@
+{"class": 2877, "rep": [0, 1, 2, 0, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1], "length": 72, "result": "UNSAT", "sec": 36.5, "nmembers": 12}
+{"class": 2878, "rep": [0, 1, 2, 0, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2], "length": 72, "result": "UNSAT", "sec": 39.4, "nmembers": 12}
+{"class": 2879, "rep": [0, 2, 2, 0, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 2], "length": 72, "result": "UNSAT", "sec": 30.6, "nmembers": 12}
+{"class": 2880, "rep": [0, 2, 2, 0, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 1], "length": 72, "result": "UNSAT", "sec": 38.8, "nmembers": 4}
+{"class": 2881, "rep": [0, 1, 2, 0, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2], "length": 72, "result": "UNSAT", "sec": 21.8, "nmembers": 11}
+{"class": 2882, "rep": [0, 2, 2, 0, 1, 1, 2, 2, 1, 1, 2, 2, 2, 1, 2, 2, 2, 1, 2, 2], "length": 72, "result": "UNSAT", "sec": 21.8, "nmembers": 8}
+{"class": 2883, "rep": [0, 2, 2, 0, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2], "length": 72, "result": "UNSAT", "sec": 58.0, "nmembers": 6}
+{"class": 2884, "rep": [0, 2, 2, 0, 1, 1, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2], "length": 72, "result": "UNSAT", "sec": 22.8, "nmembers": 10}
+{"class": 2885, "rep": [0, 2, 2, 0, 1, 2, 1, 2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 2, 2, 1], "length": 72, "result": "UNSAT", "sec": 72.3, "nmembers": 7}

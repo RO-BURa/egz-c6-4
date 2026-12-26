@@ -1,0 +1,9 @@
+stabilizer order (linear): 2880
+min |Lambda| by size: [0, 0, 0, 1, 1, 1, 2, 4, 8, 15]
+UNSAT stage-1 classes 3964 UNSAT stage-2 classes 22120
+L85a_r0 32203 covered so far 32203 uncovered 0
+L85a_r1 2213 covered so far 34416 uncovered 0
+L85b_r0 39885 covered so far 74301 uncovered 0
+L85b_r1 150987 covered so far 225288 uncovered 0
+L85b_r2 51546 covered so far 276834 uncovered 0
+TOTAL 276834 stage1 250706 stage2 26128 uncovered 0

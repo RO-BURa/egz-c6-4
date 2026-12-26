@@ -1,0 +1,12 @@
+stabilizer order (linear): 2880
+min |Lambda| by size: [0, 0, 0, 1, 1, 1, 2, 4, 8, 15]
+L85a_r0 32203 cumulative orbits 32203
+L85a_r1 2213 cumulative orbits 34416
+L85b_r0 39885 cumulative orbits 74301
+L85b_r1 150987 cumulative orbits 225288
+L85b_r2 51546 cumulative orbits 276834
+indep remainder orbit 1 nu 16 raw 234141 orbits 32203 0
+indep remainder orbit 2 nu 16 raw 234141 orbits 34416 0
+indep remainder orbit 3 nu 16 raw 584205 orbits 74301 0
+indep remainder orbit 4 nu 16 raw 584205 orbits 225288 0
+indep remainder orbit 5 nu 16 raw 584205 orbits 276834 0

@@ -1,11 +1,13 @@
-# Erdős–Ginzburg–Ziv constant of (Z/6)^4: upper bound
+# Erdős–Ginzburg–Ziv constant of (Z/6)^4: s(C_6^4) = 85
 
 Calculation and writing assisted by AI Assistant.
 
-Known: 85 <= s(C_6^4) <= 89.  This folder contains a computer-assisted proof
-that no sequence of length 88 or 87 over C_6^4 is free of 6-term zero-sums,
-and the same for length 86, i.e. s(C_6^4) <= 86 (so 85 <= s <= 86).
-Length 85 is only partly done.
+Known before: 85 <= s(C_6^4) <= 89.  This folder contains a computer-assisted
+proof that no sequence of length 88, 87, 86 or 85 over C_6^4 is free of 6-term
+zero-sums.  With the known length-84 example this gives s(C_6^4) = 85.
+Every SAT case was solved by one program and checked by a second, independent
+one; the case reductions were re-implemented independently as well (see
+NOTES.md).
 
 * NOTES.md - the argument step by step and the results
 * README.ko.md - Korean summary

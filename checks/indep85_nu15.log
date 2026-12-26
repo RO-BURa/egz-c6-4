@@ -1,0 +1,14 @@
+stabilizer order (linear): 2880
+min |Lambda| by size: [0, 0, 0, 1, 1, 1, 2, 4, 8, 15]
+nu=15 raw 480624 339.7 s
+0 1
+50000 249
+100000 249
+150000 249
+200000 249
+250000 249
+300000 249
+350000 249
+400000 249
+450000 249
+nu=15: main 249 indep 249 indep not in main 0 main not in indep 0

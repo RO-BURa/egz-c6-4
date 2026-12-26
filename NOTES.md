@@ -87,11 +87,9 @@ in Stab(V4), and runs shapesat on each.  Results in cases/*.jsonl.
   (independent re-check with shapecheck.py: see the summary at the end).
 * L = 85, type nu = 15, remainder 2W: 249 configurations, all UNSAT.
 * L = 85, types 2(W - w0) - w1 (2 orbits) and 2W - w0 - w1 - w2 (3 orbits):
-  NOT run.  The first orbit of 2(W - w0) - w1 alone gives 32203
-  configurations (stabilizer of the remainder has order 8), about 3 s each,
-  so these types need roughly 30-100 CPU hours with the present code, or a
-  stronger lemma for the points w0 (absent from the remainder) and the extra
-  triple through w0, w1.  If all of them are UNSAT, s(C_6^4) = 85.
+  276,834 configurations, all UNSAT by the two-stage reduction described in
+  "Length 85" below.  Hence no zero-sum-free sequence of length 85, i.e.
+  s(C_6^4) = 85.
 
 Label symmetry breaking in shapesat (valid by the affine group of F_2^4
 acting on labels): the slots of multiplicity >= 3 have pairwise distinct
@@ -110,10 +108,56 @@ outside span{e1,e2,e3} is e4).
 | 86, 2W-w0-w1 (orbit 1) | 6438 | all UNSAT | all UNSAT |
 | 86, 2W-w0-w1 (orbit 2) | 452 | all UNSAT | all UNSAT |
 | 85, nu=15 | 249 | all UNSAT | all UNSAT |
-| 85, other types | not run | | |
+| 85, other types | 276,834 (via 3964 + 22,120 classes) | all UNSAT | all UNSAT (26,084 classes), coverage and enumeration re-checked |
 
-Logs: checks/.  Conclusion: s(C_6^4) <= 86, so 85 <= s(C_6^4) <= 86.
+Logs: checks/.  Conclusion: s(C_6^4) = 85.
 The reduction steps (packing argument, compatible triples, Lemmas A and B,
 budget pruning, orbit reduction) are implemented once (code/compat.py,
 code/cases.py); the SAT part is checked by two independent programs.
-An independent re-implementation of the reduction is still to be done.
+The reduction step was re-implemented independently in code/indep_reduce.py
+(own AG(4,3) arithmetic, stabilizer computed as the linear stabilizer of V4,
+compatible triples tested directly on R + T, own Lambda tables, own orbit
+canonical form).  It finds 9 / 63 / 7187 configuration orbits for
+L = 88 / 87 / 86, exactly the numbers solved above, and every orbit it finds
+is among the solved configurations (logs checks/indep_reduce_L*.log).
+
+## Length 85
+
+Remaining types (counts from code/chunks.py enum, files cases/todo/):
+2(W-w0)-w1: 32203 + 2213 configurations; 2W-w0-w1-w2: 39885 + 150987 + 51546,
+together 276,834 configurations.  Running them one by one would take about
+230 CPU hours, so they are settled through sub-multisets: if a sub-multiset
+of the slots of a configuration has no zero-sum-free labelling, neither has
+the configuration.
+
+Stage 1 (code/patterns85.py, code/pwork.py, code/pwork2.py): keep only the
+points of W whose label partition is (5) (a heavy point) or (1,1) (a pair of
+light terms), drop everything else.  The reduced pattern is a vector in
+{0,1,2}^20, taken up to Stab(V4) (order 2880).  This gives 7164 classes
+(cases/patterns85.json).  3964 of them are UNSAT; they cover 250,706 of the
+configurations (results cases/pchunks/, cases/pchunks2/).
+
+Stage 2 (code/stage2.py): for the remaining 26,128 configurations keep the
+whole content of every point of W and drop only the points outside W.  Up to
+Stab(V4) this gives 22,120 classes, all UNSAT (cases/stage2/).
+
+Independent coverage check (code/vcheck85.py, log checks/vcheck_final.log):
+it recomputes both reductions for every configuration, canonicalises them
+with the stabilizer computed by code/indep_reduce.py, and finds every
+configuration in an UNSAT class: 250,706 via stage 1 + 26,128 via stage 2,
+0 uncovered.
+
+Independent enumeration (code/indep85_compare.py, log checks/indep85.log):
+the reduction re-implemented in code/indep_reduce.py finds, for nu = 16,
+exactly the 276,834 configuration orbits above and none outside them.  For
+nu = 15 (code/indep85_nu15.py, the same rules with a feasibility cut, log
+checks/indep85_nu15.log) it finds 480,624 raw configurations forming exactly
+the 249 orbits of cases/L85c.jsonl, none outside them.
+
+Independent SAT re-check (code/recheck85.py, results checks/recheck85/): every
+UNSAT class representative is solved again with code/shapecheck.py (own
+enumeration, Glucose): 3964 stage-1 + 22,120 stage-2 representatives, all
+26,084 UNSAT, none missing (about 35 CPU hours; checks/recheck85_summary.log).
+
+Together with nu = 15 (249 configurations, all UNSAT) this settles length 85:
+s(C_6^4) = 85.

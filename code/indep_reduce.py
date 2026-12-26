@@ -93,10 +93,15 @@ def partitions(n, mx=5):
 for c in range(1, 10):
     for q in partitions(c):
         best = None
-        # labels for parts: part 0 gets 0 (translation), others distinct nonzero
-        for rest in itertools.permutations(range(1, 16), len(q) - 1):
-            ls = (0,) + rest
-            labs = [l for l, m in zip(ls, q) for _ in range(m)]
+        # distinct labels for the parts; label 0 is used (translation);
+        # every assignment of the multiplicities to the chosen labels
+        perms = set(itertools.permutations(q))
+        def gen():
+            for rest in itertools.combinations(range(1, 16), len(q) - 1):
+                ls = (0,) + rest
+                for qq in perms: yield ls, qq
+        for ls, qq in gen():
+            labs = [l for l, m in zip(ls, qq) for _ in range(m)]
             if has_zero6(labs): continue
             L = len(xor3sums(labs))
             if best is None or L < best: best = L
